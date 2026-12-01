@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #3f3f3f;
+  font-family: "Cardo", Georgia, serif;
+}
+
+/* Hero background */
+header {
+  min-height: 600px;
+  padding: 25px;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+    url("images/hero-image.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 190px;
+}
+
+nav a {
+  min-width: 85px;
+  padding: 10px 20px;
+  color: #3f3f3f;
+  background-color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-family: "Cardo", Georgia, serif;
+  font-size: 13px;
+}
+
+nav a.active {
+  color: white;
+  background-color: #6b4033;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: white;
+  background-color: #8f604c;
+}
+
+/* Main title */
+h1 {
+  margin-bottom: 30px;
+  color: white;
+  font-family: "Maharlika", Georgia, serif;
+  font-size: 54px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 4px #333333;
+}
+
+/* Appointment button */
+header > a {
+  display: inline-block;
+  padding: 15px 32px;
+  color: white;
+  background-color: #432019;
+  border: 2px solid white;
+  border-radius: 28px;
+  text-decoration: none;
+  font-family: "Cardo", Georgia, serif;
+  font-size: 15px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+header > a:hover {
+  color: #432019;
+  background-color: white;
+}
+
+/* Mobile layout */
+@media screen and (max-width: 700px) {
+  header {
+    min-height: 600px;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 120px;
+  }
+
+  nav a {
+    width: 120px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+}
