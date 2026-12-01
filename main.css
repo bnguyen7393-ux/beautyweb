@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #3f3f3f;
+  background-color: #f7eadb;
+  font-family: "Cardo", Georgia, serif;
+}
+
+/* Shared navigation foundation */
+.site-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 25px;
+  padding: 18px 5%;
+}
+
+.site-nav a {
+  display: inline-block;
+  min-width: 120px;
+  padding: 12px 22px;
+  color: #3f3f3f;
+  background-color: white;
+  border-radius: 30px;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: white;
+  background-color: #6b4033;
+}
+
+/* Shared footer */
+.site-footer {
+  padding: 30px 8%;
+  color: white;
+  background-color: #432019;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 8px 0;
+}
+
+.disclaimer {
+  max-width: 750px;
+  margin: 15px auto 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* Shared mobile navigation */
+@media screen and (max-width: 700px) {
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 3%;
+  }
+
+  .site-nav a {
+    min-width: 100px;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+
+  .site-footer {
+    padding: 25px 6%;
+  }
+
+  .disclaimer {
+    font-size: 0.75rem;
+  }
+}
