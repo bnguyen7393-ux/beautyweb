@@ -117,20 +117,44 @@ header > a:hover {
   }
 
   .site-nav {
+    position: absolute;
     top: 18px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 10px;
-    padding: 0 18px;
+    width: 100%;
+    padding: 0 20px;
+    transform: translateX(-50%);
   }
 
   .site-nav a {
-    width: 100%;
+    flex: none;
+    width: min(80%, 220px);
+    max-width: 220px;
     min-width: 0;
-    max-width: none;
-    padding: 11px 6px;
-    font-size: 0.9rem;
+    padding: 11px 15px;
+    font-size: 0.95rem;
   }
+
+  .site-nav a:last-child {
+    width: min(80%, 220px);
+  }
+
+  header h1 {
+    top: 55%;
+    padding: 0 15px;
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+    line-height: 1.05;
+  }
+
+  header > a {
+    top: 75%;
+    padding: 13px 23px;
+    font-size: 0.95rem;
+  }
+}
 
   /* Centers Contact Us on the last row */
   .site-nav a:last-child {
