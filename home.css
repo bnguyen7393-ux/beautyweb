@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cardo:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: #3f3f3f;
+  background-color: #f2f3f7;
+  font-family: "Cardo", Georgia, serif;
+}
+
+/* Full hero background */
+header {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)),
+    url("images/hero-image.png");
+  background-size: cover;
+  background-position: center center;
+}
+
+/* Navigation */
+nav {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  gap: 42px;
+  width: 100%;
+  padding: 0 7%;
+  transform: translateX(-50%);
+}
+
+nav a {
+  flex: 1;
+  max-width: 180px;
+  padding: 15px 20px;
+  color: #3f3f3f;
+  background-color: white;
+  border-radius: 35px;
+  text-decoration: none;
+  font-family: "Cardo", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Active Home link */
+nav a.active {
+  color: #6b4033;
+  background-color: white;
+}
+
+/* Navigation hover effect */
+nav a:hover {
+  color: white;
+  background-color: #6b4033;
+}
+
+/* Main title */
+h1 {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 100%;
+  margin: 0;
+  color: white;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 2px;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+/* Book appointment button */
+header > a {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  padding: 16px 32px;
+  color: #3f3f3f;
+  background-color: white;
+  border-radius: 35px;
+  text-decoration: none;
+  font-family: "Cardo", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: bold;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Appointment button hover effect */
+header > a:hover {
+  color: white;
+  background-color: #6b4033;
+}
+
+/* Tablet layout */
+@media screen and (max-width: 900px) {
+  nav {
+    gap: 18px;
+    padding: 0 4%;
+  }
+
+  nav a {
+    padding: 13px 15px;
+    font-size: 1rem;
+  }
+
+  h1 {
+    font-size: 4rem;
+  }
+}
+
+/* Mobile layout */
+@media screen and (max-width: 600px) {
+  header {
+    min-height: 700px;
+  }
+
+  nav {
+    top: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 15px;
+  }
+
+  nav a {
+    flex: 0 1 28%;
+    min-width: 85px;
+    padding: 10px 8px;
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    top: 44%;
+    font-size: 2.8rem;
+  }
+
+  header > a {
+    top: 64%;
+    padding: 13px 24px;
+    font-size: 1rem;
+  }
+}
