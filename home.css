@@ -1,125 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&display=swap');
-
-/* Home page hero */
-header {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  min-height: 600px;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  color: white;
-  text-align: center;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)),
-    url("images/hero-image.png");
-  background-size: cover;
-  background-position: center center;
-}
-
-/* Home page navigation placement */
-.site-nav {
-  position: absolute;
-  top: 24px;
-  left: 50%;
-  display: flex;
-  justify-content: center;
-  gap: 42px;
-  width: 100%;
-  padding: 0 7%;
-  transform: translateX(-50%);
-}
-
-/* Navigation buttons */
-.site-nav a {
-  flex: 1;
-  max-width: 180px;
-  padding: 15px 20px;
-  color: #3f3f3f;
-  background-color: white;
-  border-radius: 35px;
-  text-align: center;
-  text-decoration: none;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.site-nav a:hover,
-.site-nav a.active {
-  color: white;
-  background-color: #6b4033;
-}
-
-/* Main title */
-header h1 {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  width: 100%;
-  margin: 0;
-  padding: 0 15px;
-  color: white;
-  font-family: "Bodoni Moda", Georgia, serif;
-  font-size: clamp(3rem, 6vw, 5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: 2px;
-  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.35);
-  transform: translate(-50%, -50%);
-}
-
-/* Appointment button */
-header > a {
-  position: absolute;
-  top: 65%;
-  left: 50%;
-  padding: 16px 32px;
-  color: #3f3f3f;
-  background-color: white;
-  border-radius: 35px;
-  text-decoration: none;
-  font-family: "Cardo", Georgia, serif;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  font-weight: bold;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-header > a:hover {
-  color: white;
-  background-color: #6b4033;
-}
-
-/* Tablet layout */
-@media screen and (max-width: 900px) {
-  .site-nav {
-    gap: 18px;
-    padding: 0 4%;
-  }
-
-  .site-nav a {
-    padding: 13px 15px;
-    font-size: 1rem;
-  }
-
-  header h1 {
-    font-size: 4rem;
-  }
-}
-
-/* Mobile layout */
+/* Improved mobile layout */
 @media screen and (max-width: 600px) {
   header {
-    min-height: 100svh;
     height: 100svh;
+    min-height: 0;
+    background-position: 52% center;
   }
 
   .site-nav {
     top: 18px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     padding: 0 18px;
   }
@@ -127,19 +17,28 @@ header > a:hover {
   .site-nav a {
     width: 100%;
     min-width: 0;
-    padding: 10px 6px;
+    max-width: none;
+    padding: 11px 6px;
     font-size: 0.9rem;
   }
 
+  /* Center Contact Us on the last row */
+  .site-nav a:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 5px);
+  }
+
   header h1 {
-    top: 48%;
-    font-size: clamp(2.3rem, 11vw, 3.4rem);
+    top: 43%;
+    padding: 0 15px;
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
     line-height: 1.05;
   }
 
   header > a {
-    top: 70%;
-    padding: 13px 22px;
-    font-size: 1rem;
+    top: 60%;
+    padding: 13px 23px;
+    font-size: 0.95rem;
   }
 }
