@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cardo:wght@400;700&display=swap');
 
 * {
   box-sizing: border-box;
@@ -10,24 +10,30 @@ body {
   font-family: "Cardo", Georgia, serif;
 }
 
-/* Hero background */
+/* Hero section */
 header {
-  min-height: 600px;
-  padding: 25px;
-  text-align: center;
+  position: relative;
+  height: 470px;
+  padding: 0;
+  color: white;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12)),
     url("images/hero-image.png");
   background-size: cover;
-  background-position: center;
+  background-position: center center;
+  text-align: center;
 }
 
 /* Navigation */
 nav {
+  position: absolute;
+  top: 18px;
+  left: 50%;
   display: flex;
   justify-content: center;
-  gap: 18px;
-  margin-bottom: 190px;
+  gap: 20px;
+  width: 100%;
+  transform: translateX(-50%);
 }
 
 nav a {
@@ -54,19 +60,27 @@ nav a:hover {
 
 /* Main title */
 h1 {
-  margin-bottom: 30px;
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 100%;
+  margin: 0;
   color: white;
-  font-family: "Maharlika", Georgia, serif;
-  font-size: 54px;
-  font-weight: normal;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
   letter-spacing: 2px;
   text-shadow: 1px 1px 4px #333333;
+  transform: translate(-50%, -50%);
 }
 
 /* Appointment button */
 header > a {
-  display: inline-block;
-  padding: 15px 32px;
+  position: absolute;
+  top: 68%;
+  left: 50%;
+  padding: 14px 30px;
   color: white;
   background-color: #432019;
   border: 2px solid white;
@@ -75,7 +89,8 @@ header > a {
   font-family: "Cardo", Georgia, serif;
   font-size: 15px;
   font-weight: bold;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 
 header > a:hover {
@@ -86,21 +101,28 @@ header > a:hover {
 /* Mobile layout */
 @media screen and (max-width: 700px) {
   header {
-    min-height: 600px;
+    height: 500px;
   }
 
   nav {
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 120px;
+    top: 15px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 10px;
   }
 
   nav a {
-    width: 120px;
+    min-width: 75px;
+    padding: 8px 12px;
   }
 
   h1 {
-    font-size: 40px;
+    top: 43%;
+    font-size: 2.7rem;
+  }
+
+  header > a {
+    top: 68%;
+    font-size: 14px;
   }
 }
