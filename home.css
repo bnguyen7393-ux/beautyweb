@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cardo:wght@400;700&display=swap');
 
 /* Home page hero */
 header {
@@ -19,7 +19,7 @@ header {
   background-position: center center;
 }
 
-/* Navigation */
+/* Desktop navigation */
 .site-nav {
   position: absolute;
   top: 24px;
@@ -41,6 +41,8 @@ header {
   border-radius: 35px;
   text-align: center;
   text-decoration: none;
+  font-family: "Cardo", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -50,45 +52,50 @@ header {
   background-color: #6b4033;
 }
 
-/* Main title */
+/* Large centered title */
 header h1 {
   position: absolute;
-  top: 44%;
+  top: 45%;
   left: 50%;
   width: 100%;
   margin: 0;
   padding: 0 15px;
   color: white;
   font-family: "Bodoni Moda", Georgia, serif;
-  font-size: clamp(3rem, 6vw, 5rem);
+  font-size: clamp(4rem, 8vw, 7rem);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: 2px;
-  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.35);
+  line-height: 1;
+  letter-spacing: 3px;
+  text-align: center;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45);
   transform: translate(-50%, -50%);
 }
 
-/* Appointment button */
+/* Appointment call-to-action */
 header > a {
   position: absolute;
-  top: 65%;
+  top: 66%;
   left: 50%;
-  padding: 16px 32px;
-  color: #3f3f3f;
-  background-color: white;
+  padding: 18px 38px;
+  color: white;
+  background-color: #432019;
+  border: 2px solid white;
   border-radius: 35px;
   text-decoration: none;
   font-family: "Cardo", Georgia, serif;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: 1.2rem;
   font-weight: bold;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   transform: translateX(-50%);
   white-space: nowrap;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: 0.3s ease;
 }
 
 header > a:hover {
-  color: white;
-  background-color: #6b4033;
+  color: #432019;
+  background-color: white;
+  transform: translateX(-50%) scale(1.05);
 }
 
 /* Tablet layout */
@@ -104,7 +111,7 @@ header > a:hover {
   }
 
   header h1 {
-    font-size: 4rem;
+    font-size: 4.5rem;
   }
 }
 
@@ -138,41 +145,16 @@ header > a:hover {
     font-size: 0.95rem;
   }
 
-  .site-nav a:last-child {
-    width: min(80%, 220px);
-  }
-
   header h1 {
     top: 55%;
     padding: 0 15px;
-    font-size: clamp(2.2rem, 10vw, 3.2rem);
+    font-size: clamp(2.8rem, 12vw, 4rem);
     line-height: 1.05;
   }
 
   header > a {
     top: 75%;
-    padding: 13px 23px;
-    font-size: 0.95rem;
-  }
-}
-
-  /* Centers Contact Us on the last row */
-  .site-nav a:last-child {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - 5px);
-  }
-
-  header h1 {
-    top: 43%;
-    padding: 0 15px;
-    font-size: clamp(2.2rem, 10vw, 3.2rem);
-    line-height: 1.05;
-  }
-
-  header > a {
-    top: 60%;
-    padding: 13px 23px;
-    font-size: 0.95rem;
+    padding: 15px 27px;
+    font-size: 1rem;
   }
 }
