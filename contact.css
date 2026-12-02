@@ -7,22 +7,22 @@ body {
   margin: 0;
   padding: 0;
 }
+
 main {
   /* padding: 20px; */
   background-color: #fcfcef;
 }
 
-nav {
+/* nav {
   display: flex;
   justify-content: center;
   gap: 42px; 
   width: 100%; 
   padding: 2px; 
-  margin: 0 auto 40px auto; 
-  margin-bottom: 40px; 
-  }
+  margin: 0 auto 8px;  
+  } */
 
-  nav a {
+  /* nav a {
   flex: 1;
   max-width: 180px;
   padding: 15px 20px;
@@ -34,19 +34,19 @@ nav {
   font-size: clamp(1rem, 1.5vw, 1.35rem);
   text-align: center;
   transition: background-color 0.3s ease, color 0.3s ease;
-  }
+  } */
 
   /* Active Home link */
-  nav a.active {
+  /* nav a.active {
   color: #6b4033;
-  background-color: white;
-  }
+  background-color: white; */
+  
 
   /* Navigation hover effect */
-  nav a:hover {
+  /* nav a:hover {
   color: white;
   background-color: #6b4033;
-  }
+  }  */
 
 /* #top-half, #bottom-half {
   padding: 20px;
@@ -54,12 +54,34 @@ nav {
 } */
 
 #top-half {
+  position: relative;
   min-height: 50vh;
-  padding: 80px 7% 80px;
+  padding: 80px 7% 80px 7%;
   background-image: linear-gradient(rgba(70, 35, 25, 0.25), rgba(70, 35, 25, 0.25)), url("images/contact.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.site-nav {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  z-index: 10;
+  gap: 42px;
+  width: 100%;
+  padding: 0 7%;
+  transform: translateX(-50%);
+}
+
+.site-nav a {
+  flex: 1;
+  max-width: 180px;
+  padding: 15px 20px;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
 }
 
 #bottom-half {
@@ -69,9 +91,10 @@ nav {
   gap: 40px 70px;
   min-height: 50vh;
   padding: 80px 7%;
-  background-color: #401f18;
+  background-color:#401f18;
   color: #ffffff;
   }
+
 .contact, .map, .contact-info, .business-hours {
   margin-bottom: 40px;
 }
@@ -129,6 +152,7 @@ h1, h2 {
 .contact-form button {
   width: 100%;
   padding: 12px;
+  font-family: cardo, Georgia, serif;
   font-size: 18px;
   font-weight: bold;
   background-color: #401f18;
@@ -251,16 +275,17 @@ h1, h2 {
 }
 
 @media (max-width: 900px) {
-  nav {
-    gap: 12px;
+  .site-nav {
+    gap: 18px;
+    padding: 0 4%;
   }
 
-  nav a {
-    padding: 12px 10px;
+  .site-nav a {
+    padding: 13px 15px;
   }
 
   #top-half {
-    padding: 56px 5%;
+    padding: 100px 5% 56px;
   }
 
   .contact {
@@ -290,22 +315,31 @@ h1, h2 {
   }
 }
 
-@media (max-width: 600px) {
-  nav {
+@media (max-width: 700px) {
+  .site-nav {
+    top: 18px;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 28px;
+    gap: 10px;
+    padding: 0 3%;
   }
 
-  nav a {
-    flex: 1 1 calc(33.333% - 8px);
+  .site-nav a {
+    flex: 1 1 calc(33.333% - 10px);
+    min-width: 0;
     max-width: none;
     padding: 11px 8px;
+    font-size: 0.9rem;
   }
 
   #top-half {
+    padding-top: 132px;
+  }
+}
+
+@media (max-width: 600px) {
+  #top-half {
     min-height: auto;
-    padding: 32px 5%;
+    padding: 132px 5% 32px;
   }
 
   .contact {
