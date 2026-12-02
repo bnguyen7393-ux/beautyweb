@@ -1,16 +1,28 @@
-/* nav {
-  position: absolute;
-  top: 24px;
-  left: 50%;
-  display: flex;
-  justify-content: center;
-  gap: 42px;
-  width: 100%;
-  padding: 0 7%;
-  transform: translateX(-50%);
+* {
+  box-sizing: border-box;
 }
 
-nav a {
+body {
+  /* font-family: , sans-serif; */
+  margin: 0;
+  padding: 0;
+}
+main {
+  /* padding: 20px; */
+  background-color: #fcfcef;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 42px; 
+  width: 100%; 
+  padding: 2px; 
+  margin: 0 auto 40px auto; 
+  margin-bottom: 40px; 
+  }
+
+  nav a {
   flex: 1;
   max-width: 180px;
   padding: 15px 20px;
@@ -22,16 +34,327 @@ nav a {
   font-size: clamp(1rem, 1.5vw, 1.35rem);
   text-align: center;
   transition: background-color 0.3s ease, color 0.3s ease;
-}
+  }
 
-/* Active Home link */
-nav a.active {
+  /* Active Home link */
+  nav a.active {
   color: #6b4033;
   background-color: white;
-}
+  }
 
-/* Navigation hover effect */
-nav a:hover {
+  /* Navigation hover effect */
+  nav a:hover {
   color: white;
   background-color: #6b4033;
+  }
+
+/* #top-half, #bottom-half {
+  padding: 20px;
+  
 } */
+
+#top-half {
+  min-height: 50vh;
+  padding: 80px 7% 80px;
+  background-image: linear-gradient(rgba(70, 35, 25, 0.25), rgba(70, 35, 25, 0.25)), url("images/contact.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#bottom-half {
+  display: grid; 
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 40px 70px;
+  min-height: 50vh;
+  padding: 80px 7%;
+  background-color: #401f18;
+  color: #ffffff;
+  }
+.contact, .map, .contact-info, .business-hours {
+  margin-bottom: 40px;
+}
+h1, h2 {
+  color: #e4dbcf;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  align-items: start; 
+}
+.contact h1 {
+  grid-column: 1; 
+  grid-row: 1;
+  /* margin: 0 auto 20px auto; */
+  color: white;
+  font-size: 48px;
+}
+.contact-form {
+  grid-column: 2; 
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+  max-width: 600px; 
+  margin-left: auto;
+  margin-top: 40px;
+  padding: 28px 38px; 
+  background-color: #f9f8ed; 
+}
+.contact-form label {
+  display: block;
+  margin: 0 0 8px; 
+  color: #3d2925; 
+}
+
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box; 
+}
+.contact-form input {
+  padding: 10px; 
+  margin-bottom: 20px; 
+}
+
+.contact-form textarea {
+  padding: 10px; 
+  margin-bottom: 20px; 
+  resize: vertical; 
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  background-color: #401f18;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.contact-form button:hover {
+  background-color: #e4dbcf;
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  color: #3d2925;
+}
+
+.form-status[data-state="error"] {
+  color: #a12622;
+}
+
+.contact-info a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  color: #e4dbcf;
+  text-decoration: underline;
+}
+
+/* Find Us section on the left */
+.map {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+/* Contact information on the upper right */
+.contact-info {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: center;
+}
+
+.contact-info p:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #fcfcef;
+}
+
+.contact-info p:last-child strong {
+  margin-right: 8px;
+}
+
+.contact-info p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  color: white;
+  text-decoration: none;
+  font-size: 35px;
+}
+
+.icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px; 
+  color: #fcfcef;
+  
+}
+
+.icons a {
+  color: white;
+  text-decoration: none;
+}
+
+.social-media .icons img {
+  transition: 1s;
+}
+
+.social-media .icons:hover img {
+  color: #e4dbcf;
+  filter: brightness(0) invert(1);
+  transition: 0.3s ease, color 0.3s ease;
+}
+
+
+/* Business hours on the lower right */
+.business-hours {
+  grid-column: 2;
+  grid-row: 2;
+  text-align: center;
+}
+
+/* Section headings */
+#bottom-half h2 {
+  margin: 0 0 15px;
+
+  color: white;
+  font-size: 48px;
+  font-weight: normal;
+}
+
+/* Text */
+#bottom-half p {
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+/* Make the map responsive */
+.map iframe {
+  width: 100%;
+  max-width: 600px;
+  height: 450px;
+}
+
+@media (max-width: 900px) {
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    padding: 12px 10px;
+  }
+
+  #top-half {
+    padding: 56px 5%;
+  }
+
+  .contact {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .contact-form {
+    margin-top: 20px;
+    padding: 24px;
+  }
+
+  #bottom-half {
+    gap: 32px;
+    padding: 56px 5%;
+  }
+
+  #bottom-half h2 {
+    font-size: 40px;
+  }
+
+  #bottom-half p {
+    font-size: 19px;
+  }
+
+  .map iframe {
+    height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  nav a {
+    flex: 1 1 calc(33.333% - 8px);
+    max-width: none;
+    padding: 11px 8px;
+  }
+
+  #top-half {
+    min-height: auto;
+    padding: 32px 5%;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+
+  .contact h1 {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 0;
+    font-size: 38px;
+    text-align: center;
+  }
+
+  .contact-form {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: none;
+    margin: 0;
+    padding: 22px;
+  }
+
+  #bottom-half {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 24px;
+    padding: 40px 6%;
+  }
+
+  .map,
+  .contact-info,
+  .business-hours {
+    grid-column: 1;
+    grid-row: auto;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  #bottom-half h2 {
+    font-size: 32px;
+  }
+
+  #bottom-half p {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  .map iframe {
+    height: 300px;
+  }
+}
