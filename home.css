@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cardo:wght@400;700&display=swap');
+
+/* Home page hero */
+header {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)),
+    url("images/hero-image.png");
+  background-size: cover;
+  background-position: center center;
+}
+
+/* Desktop navigation */
+.site-nav {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  gap: 42px;
+  width: 100%;
+  padding: 0 7%;
+  transform: translateX(-50%);
+}
+
+.site-nav a {
+  flex: 1;
+  max-width: 180px;
+  padding: 15px 20px;
+  color: #3f3f3f;
+  background-color: white;
+  border-radius: 35px;
+  text-align: center;
+  text-decoration: none;
+  font-family: "Cardo", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: white;
+  background-color: #6b4033;
+}
+
+/* Large centered title */
+header h1 {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 100%;
+  margin: 0;
+  padding: 0 15px;
+  color: white;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 3px;
+  text-align: center;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%);
+}
+
+/* Appointment call-to-action */
+header > a {
+  position: absolute;
+  top: 66%;
+  left: 50%;
+  padding: 18px 38px;
+  color: white;
+  background-color: #432019;
+  border: 2px solid white;
+  border-radius: 35px;
+  text-decoration: none;
+  font-family: "Cardo", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+header > a:hover {
+  color: #432019;
+  background-color: white;
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* Tablet layout */
+@media screen and (max-width: 900px) {
+  .site-nav {
+    gap: 18px;
+    padding: 0 4%;
+  }
+
+  .site-nav a {
+    padding: 13px 15px;
+    font-size: 1rem;
+  }
+
+  header h1 {
+    font-size: 4.5rem;
+  }
+}
+
+/* Mobile layout */
+@media screen and (max-width: 600px) {
+  header {
+    height: 100svh;
+    min-height: 0;
+    background-position: 52% center;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0 20px;
+    transform: translateX(-50%);
+  }
+
+  .site-nav a {
+    flex: none;
+    width: min(80%, 220px);
+    max-width: 220px;
+    min-width: 0;
+    padding: 11px 15px;
+    font-size: 0.95rem;
+  }
+
+  header h1 {
+    top: 55%;
+    padding: 0 15px;
+    font-size: clamp(2.8rem, 12vw, 4rem);
+    line-height: 1.05;
+  }
+
+  header > a {
+    top: 75%;
+    padding: 15px 27px;
+    font-size: 1rem;
+  }
+}
