@@ -1,37 +1,6 @@
 
 
 
-
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  margin-bottom: 190px;
-}
-
-nav a {
-  min-width: 85px;
-  padding: 10px 20px;
-  color: #3f3f3f;
-  background-color: white;
-  border-radius: 25px;
-  text-decoration: none;
-  font-family: "Cardo", Georgia, serif;
-  font-size: 13px;
-}
-
-nav a.active {
-  color: white;
-  background-color: #6b4033;
-  font-weight: bold;
-}
-
-nav a:hover {
-  color: white;
-  background-color: #8f604c;
-}
-
-
 *,
 *::before,
 *::after {
