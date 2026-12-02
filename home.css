@@ -1,106 +1,160 @@
-@import url('https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cardo:wght@400;700&display=swap');
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  color: #3f3f3f;
-  font-family: "Cardo", Georgia, serif;
-}
-
-/* Hero background */
+/* Home page hero */
 header {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
   min-height: 600px;
-  padding: 25px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: white;
   text-align: center;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)),
     url("images/hero-image.png");
   background-size: cover;
-  background-position: center;
+  background-position: center center;
 }
 
-/* Navigation */
-nav {
+/* Desktop navigation */
+.site-nav {
+  position: absolute;
+  top: 24px;
+  left: 50%;
   display: flex;
   justify-content: center;
-  gap: 18px;
-  margin-bottom: 190px;
+  gap: 42px;
+  width: 100%;
+  padding: 0 7%;
+  transform: translateX(-50%);
 }
 
-nav a {
-  min-width: 85px;
-  padding: 10px 20px;
+.site-nav a {
+  flex: 1;
+  max-width: 180px;
+  padding: 15px 20px;
   color: #3f3f3f;
   background-color: white;
-  border-radius: 25px;
+  border-radius: 35px;
+  text-align: center;
   text-decoration: none;
   font-family: "Cardo", Georgia, serif;
-  font-size: 13px;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-nav a.active {
+.site-nav a:hover,
+.site-nav a.active {
   color: white;
   background-color: #6b4033;
-  font-weight: bold;
 }
 
-nav a:hover {
+/* Large centered title */
+header h1 {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 100%;
+  margin: 0;
+  padding: 0 15px;
   color: white;
-  background-color: #8f604c;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 3px;
+  text-align: center;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%);
 }
 
-/* Main title */
-h1 {
-  margin-bottom: 30px;
-  color: white;
-  font-family: "Maharlika", Georgia, serif;
-  font-size: 54px;
-  font-weight: normal;
-  letter-spacing: 2px;
-  text-shadow: 1px 1px 4px #333333;
-}
-
-/* Appointment button */
+/* Appointment call-to-action */
 header > a {
-  display: inline-block;
-  padding: 15px 32px;
+  position: absolute;
+  top: 66%;
+  left: 50%;
+  padding: 18px 38px;
   color: white;
   background-color: #432019;
   border: 2px solid white;
-  border-radius: 28px;
+  border-radius: 35px;
   text-decoration: none;
   font-family: "Cardo", Georgia, serif;
-  font-size: 15px;
+  font-size: 1.2rem;
   font-weight: bold;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: 0.3s ease;
 }
 
 header > a:hover {
   color: #432019;
   background-color: white;
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* Tablet layout */
+@media screen and (max-width: 900px) {
+  .site-nav {
+    gap: 18px;
+    padding: 0 4%;
+  }
+
+  .site-nav a {
+    padding: 13px 15px;
+    font-size: 1rem;
+  }
+
+  header h1 {
+    font-size: 4.5rem;
+  }
 }
 
 /* Mobile layout */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 600px) {
   header {
-    min-height: 600px;
+    height: 100svh;
+    min-height: 0;
+    background-position: 52% center;
   }
 
-  nav {
+  .site-nav {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    margin-bottom: 120px;
+    width: 100%;
+    padding: 0 20px;
+    transform: translateX(-50%);
   }
 
-  nav a {
-    width: 120px;
+  .site-nav a {
+    flex: none;
+    width: min(80%, 220px);
+    max-width: 220px;
+    min-width: 0;
+    padding: 11px 15px;
+    font-size: 0.95rem;
   }
 
-  h1 {
-    font-size: 40px;
+  header h1 {
+    top: 55%;
+    padding: 0 15px;
+    font-size: clamp(2.8rem, 12vw, 4rem);
+    line-height: 1.05;
+  }
+
+  header > a {
+    top: 75%;
+    padding: 15px 27px;
+    font-size: 1rem;
   }
 }
