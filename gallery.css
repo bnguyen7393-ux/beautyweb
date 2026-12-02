@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cardo:wght@400;700&display=swap');
+
 * {
 	box-sizing: border-box;
 }
@@ -6,7 +8,7 @@ body {
 	margin: 0;
 	color: #292522;
 	background: #fbf8f5;
-	font-family: Georgia, "Times New Roman", serif;
+	font-family: "Cardo", Georgia, serif;
 }
 
 header {
@@ -64,6 +66,7 @@ main {
 
 .gallery h1 {
 	margin: 0 0 8px;
+	font-family: "Bodoni Moda", Georgia, serif;
 	font-size: 2rem;
 }
 
