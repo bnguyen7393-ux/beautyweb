@@ -65,7 +65,7 @@ section.services {
 /* Main title */
 h1 {
     margin: 30px 0 40px;
-    color: #fdfdfd;
+    color: #6b4033;
     font-family: "Bodoni Moda", Georgia, serif;
     font-size: clamp(3rem, 6vw, 5rem);
     font-weight: 400;
@@ -324,6 +324,7 @@ details.services[open] > summary .details-toggle::before {
 }
 .booking-calendar { 
     background: #401f18; 
+    color:#f2f3f7;
     border-radius: 0px; 
     padding: 25px; position: sticky; 
     top: 25px; max-height: calc(100vh - 50px); 
