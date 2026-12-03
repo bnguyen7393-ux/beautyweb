@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cardo:wght@400;700&display=swap');
 
 * {
   box-sizing: border-box;
@@ -39,41 +39,129 @@ body {
   background-color: #6b4033;
 }
 
-/* Shared footer */
+/* ---------- Shared footer ---------- */
 .site-footer {
   grid-column: 1 / -1;          /* spans full width if inside a grid */
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;          /* centers every child horizontally */
-  padding: 30px 8%;
-  color: white;
+  color: #e4dbcf;
   background-color: #432019;
   text-align: center;
 }
 
-.site-footer p {
-  margin: 8px 0;
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1fr;
+  gap: 40px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 6% 40px;
 }
 
-/* Optional footer logo */
+.site-footer h2 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.site-footer p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.site-footer a {
+  color: #e4dbcf;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Brand column: logo shown on a cream badge so it is always visible */
 .site-footer .footer-logo {
   display: block;
-  width: 90px;
-  height: auto;
-  margin: 0 auto 12px;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 14px;
+  padding: 10px;
+  object-fit: contain;
+  background: #f7eadb;
+  border-radius: 50%;
+}
+
+.footer-tagline {
+  font-style: italic;
+  letter-spacing: 0.12em;
+}
+
+/* Site links */
+.footer-links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links li {
+  margin: 0 0 10px;
+}
+
+/* Social icons (turned white so they show on the dark background) */
+.footer-social .social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-social img {
+  display: block;
+  height: 32px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.footer-social a:hover img {
+  opacity: 1;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  padding: 24px 8% 28px;
+  background-color: #401f18;
+  border-top: 1px solid rgba(228, 219, 207, 0.25);
+}
+
+.footer-bottom p {
+  margin: 6px 0;
 }
 
 .site-footer .disclaimer {
   width: min(100%, 750px);
-  max-width: 750px;
-  margin: 15px auto 0;
+  margin: 12px auto 0;
   font-size: 0.85rem;
   line-height: 1.6;
   text-align: center;
 }
 
-/* Shared mobile navigation */
+/* ---------- Tablet ---------- */
+@media screen and (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+/* ---------- Mobile ---------- */
 @media screen and (max-width: 700px) {
   .site-nav {
     flex-wrap: wrap;
@@ -87,8 +175,14 @@ body {
     font-size: 0.9rem;
   }
 
-  .site-footer {
-    padding: 25px 6%;
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 6% 30px;
+  }
+
+  .footer-bottom {
+    padding: 20px 6% 24px;
   }
 
   .site-footer .disclaimer {
