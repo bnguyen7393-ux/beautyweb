@@ -108,16 +108,25 @@ h1, h2 {
   column-gap: 20px;
   align-items: start; 
 }
-.contact h1 {
-  grid-column: 1; 
+.contact-intro {
+  grid-column: 1;
   grid-row: 1;
-  /* margin: 0 auto 20px auto; */
+  padding-top: 130px;
+}
+.contact-intro p {
+  margin: 0 0 16px;
+  color: white;
+  font-size: 22px;
+  line-height: 1.5;
+}
+.contact h1 {
+  margin: 0;
   color: white;
   font-size: 48px;
 }
 .contact-form {
   grid-column: 2; 
-  grid-row: 1 / span 2;
+  grid-row: 1;
   width: 100%;
   height: auto;
   max-width: 600px; 
@@ -294,6 +303,10 @@ h1, h2 {
     grid-template-columns: 0.8fr 1.2fr;
   }
 
+  .contact-intro p {
+    font-size: 19px;
+  }
+
   .contact-form {
     margin-top: 20px;
     padding: 24px;
@@ -349,17 +362,25 @@ h1, h2 {
     row-gap: 12px;
   }
 
-  .contact h1 {
+  .contact-intro {
     grid-column: 1;
-    grid-row: auto;
+    grid-row: 1;
+  }
+
+  .contact h1 {
     margin: 0;
     font-size: 38px;
     text-align: center;
   }
 
+  .contact-intro p {
+    font-size: 17px;
+    text-align: center;
+  }
+
   .contact-form {
     grid-column: 1;
-    grid-row: auto;
+    grid-row: 2;
     max-width: none;
     margin: 0;
     padding: 22px;
