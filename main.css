@@ -43,8 +43,10 @@ body {
 .site-footer {
   grid-column: 1 / -1;          /* spans full width if inside a grid */
   width: 100%;
-  position: relative;           /* keeps footer on top of the hero edge */
+  display: flow-root;           /* stops child margins from collapsing out and exposing the cream page background */
+  position: relative;
   margin-top: -1px;             /* closes any hairline gap above the footer */
+  padding-top: 1px;
   color: #e4dbcf;
   background-color: #432019;
   text-align: center;
