@@ -15,27 +15,6 @@ header {
 
 }
 
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 42px;
-  width: 100%;
-  padding: 12px;
-}
-
-nav a {
-  flex: 1;
-  max-width: 180px;
-  padding: 15px 20px;
-  color: #3f3f3f;
-  background-color: white;
-  border-radius: 35px;
-  text-decoration: none;
-  font-family: "Cardo", Georgia, serif;
-  font-size: clamp(1rem, 1.5vw, 1.35rem);
-  text-align: center;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
 
 nav a.active {
   color: #6b4033;
