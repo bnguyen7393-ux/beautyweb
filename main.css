@@ -41,6 +41,11 @@ body {
 
 /* Shared footer */
 .site-footer {
+  grid-column: 1 / -1;          /* spans full width if inside a grid */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;          /* centers every child horizontally */
   padding: 30px 8%;
   color: white;
   background-color: #432019;
@@ -51,11 +56,21 @@ body {
   margin: 8px 0;
 }
 
-.disclaimer {
+/* Optional footer logo */
+.site-footer .footer-logo {
+  display: block;
+  width: 90px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+.site-footer .disclaimer {
+  width: min(100%, 750px);
   max-width: 750px;
   margin: 15px auto 0;
   font-size: 0.85rem;
   line-height: 1.6;
+  text-align: center;
 }
 
 /* Shared mobile navigation */
@@ -76,7 +91,7 @@ body {
     padding: 25px 6%;
   }
 
-  .disclaimer {
+  .site-footer .disclaimer {
     font-size: 0.75rem;
   }
 }
