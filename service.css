@@ -20,7 +20,7 @@ header {
 }
 
 /* Navigation */
-nav {
+/* nav {
     display: flex;
     justify-content: center;
     gap: 42px;
@@ -44,16 +44,16 @@ nav a {
 }
 
 /* Active navigation link */
-nav a.active {
+/* nav a.active {
     color: #6b4033;
     background-color: white;
 }
 
 /* Navigation hover effect */
-nav a:hover {
+/* nav a:hover {
     color: white;
     background-color: #6b4033;
-}
+} */ */ */
 
 /* Services section */
 section.services {
