@@ -9,14 +9,14 @@
   padding: 0;
 }
 
-:root {
+ :root {
   --text: #3b3b3b;
   --beige: #e2dbd0;
   --brown: #7a5230;
   --white: #ffffff;
   --heading-font: "Bodoni Moda", "Didot", Georgia, serif;
   --body-font: "Cormorant Garamond", Georgia, serif;
-}
+} 
 
 body {
   font-family: var(--body-font);

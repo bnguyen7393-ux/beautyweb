@@ -20,23 +20,21 @@ header {
 }
 
 /* Navigation */
-.site-nav {
+/* nav {
     display: flex;
     justify-content: center;
-    align-items: center;
     gap: 42px;
     width: 100%;
     padding: 0 7%;
 }
 
-.site-nav a {
+nav a {
     flex: 1;
     max-width: 180px;
     padding: 15px 20px;
     color: #3f3f3f;
     background-color: white;
     border-radius: 35px;
-    text-align: center;
     text-decoration: none;
     font-family: "Cardo", Georgia, serif;
     font-size: clamp(1rem, 1.5vw, 1.35rem);
@@ -45,12 +43,17 @@ header {
                 color 0.3s ease;
 }
 
-/* Active and hovered navigation links */
-.site-nav a:hover,
-.site-nav a.active {
+/* Active navigation link */
+/* nav a.active {
+    color: #6b4033;
+    background-color: white;
+}
+
+/* Navigation hover effect */
+/* nav a:hover {
     color: white;
     background-color: #6b4033;
-}
+} */ */ */
 
 /* Services section */
 section.services {
@@ -211,12 +214,12 @@ details.services[open] > summary .details-toggle::before {
 
 /* Tablet layout */
 @media screen and (max-width: 900px) {
-    .site-nav {
+    nav {
         gap: 18px;
         padding: 0 4%;
     }
 
-    .site-nav a {
+    nav a {
         padding: 13px 15px;
         font-size: 1rem;
     }
@@ -236,21 +239,17 @@ details.services[open] > summary .details-toggle::before {
         padding: 18px 0;
     }
 
-    .site-nav {
-        flex-direction: column;
-        align-items: center;
+    nav {
+        flex-wrap: wrap;
         gap: 10px;
-        width: 100%;
-        padding: 0 20px;
+        padding: 0 15px;
     }
 
-    .site-nav a {
-        flex: none;
-        width: min(80%, 220px);
-        max-width: 220px;
-        min-width: 0;
-        padding: 11px 15px;
-        font-size: 0.95rem;
+    nav a {
+        flex: 0 1 28%;
+        min-width: 85px;
+        padding: 10px 8px;
+        font-size: 0.9rem;
     }
 
     h1 {
