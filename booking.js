@@ -8,6 +8,8 @@ const bookedAppointments = JSON.parse(
 );
 
 const date = document.getElementById('date');
+const hourSelect = document.getElementById('time-hour');
+const minuteSelect = document.getElementById('time-minute');
 const form = document.getElementById('booking-form');
 const confirmation = document.getElementById('confirmation');
 const timeSelect = document.getElementById('time');
@@ -31,11 +33,63 @@ const today = new Date();
 
 date.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
+// Show only business hours for the selected weekday
+function updateTimeHours() {
 
-// ========================================
-// UPDATE APPOINTMENT SUMMARY
-// ========================================
+    hourSelect.replaceChildren(new Option('Select hour', ''));
+    minuteSelect.replaceChildren(new Option('Select minutes', ''));
+    minuteSelect.disabled = true;
 
+    if (!date.value) {
+        hourSelect.disabled = true;
+        return;
+    }
+
+    const weekday = new Date(date.value + 'T12:00:00').getDay();
+    const closingHour = weekday <= 1 ? 18 : 19;
+
+    hourSelect.disabled = false;
+
+    for (let hour = 8; hour <= closingHour; hour++) {
+        const displayHour = hour % 12 || 12;
+        const period = hour < 12 ? 'AM' : 'PM';
+
+        hourSelect.append(
+            new Option(`${displayHour} ${period}`, String(hour))
+        );
+    }
+}
+
+// Offer quarter-hour choices, stopping exactly at closing time
+function updateTimeMinutes() {
+
+    minuteSelect.replaceChildren(new Option('Select minutes', ''));
+
+    if (!hourSelect.value) {
+        minuteSelect.disabled = true;
+        return;
+    }
+
+    const weekday = new Date(date.value + 'T12:00:00').getDay();
+    const closingHour = weekday <= 1 ? 18 : 19;
+    const lastMinute = Number(hourSelect.value) === closingHour ? 0 : 45;
+
+    for (let minute = 0; minute <= lastMinute; minute += 15) {
+        const displayMinute = String(minute).padStart(2, '0');
+
+        minuteSelect.append(
+            new Option(displayMinute, displayMinute)
+        );
+    }
+
+    minuteSelect.disabled = false;
+}
+
+date.addEventListener('change', updateTimeHours);
+hourSelect.addEventListener('change', updateTimeMinutes);
+updateTimeHours();
+
+// Update the appointment summary
 function updateCart() {
 
     const list = document.getElementById('selected-services');
@@ -411,6 +465,10 @@ form.addEventListener('submit', event => {
         (total, service) => total + service.duration, 0
     );
 
+    const hour = Number(hourSelect.value);
+    const minute = minuteSelect.value;
+    const appointmentTime =
+        `${hour % 12 || 12}:${minute} ${hour < 12 ? 'AM' : 'PM'}`;
     // Prevent appointments outside business hours
     const hours = businessHours[weekday];
 
@@ -467,9 +525,9 @@ form.addEventListener('submit', event => {
     confirmation.style.color = '#b7e4c7';
 
     confirmation.textContent =
-        `Thank you, ${name}! Your demo appointment for
-        ${services} on ${selectedDate} at ${selectedTime}
-        has been successfully saved.`;
+        `Thank you, ${name}! Your selection: ${services}
+        on ${date.value} at ${appointmentTime}.
+        Demo only — no appointment has been booked.`;
 
 });
 
