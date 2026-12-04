@@ -35,10 +35,13 @@
 
         <form
           class="contact-form"
-          action="submit_form.php"
+          name="contact"
           method="post"
+          netlify
           enctype="multipart/form-data"
         >
+          <input type="hidden" name="form-name" value="contact">
+
           <label for="name">Name:</label>
           <input type="text" id="name" name="name" required>
 
@@ -162,6 +165,5 @@
     </p>
   </footer>
 
-  <script src="contact.js" defer></script>
 </body>
 </html>
