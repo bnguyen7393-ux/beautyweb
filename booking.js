@@ -380,7 +380,7 @@ hourSelect.addEventListener('change', () => updateAvailableMinutes());
 // HANDLE APPOINTMENT SUBMISSION
 // ========================================
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
 
     event.preventDefault();
 
@@ -481,6 +481,41 @@ form.addEventListener('submit', event => {
         .map(s => s.name)
         .join(', ');
 
+    const totalPrice = [...cart.values()].reduce(
+        (total, service) => total + service.price, 0
+    );
+
+    document.getElementById('appointment-time').value = selectedTime;
+    document.getElementById('booking-services').value = services;
+    document.getElementById('booking-duration').value = String(duration);
+    document.getElementById('booking-price').value = totalPrice.toFixed(2);
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    confirmation.style.color = '#f2f3f7';
+    confirmation.textContent = 'Sending appointment request...';
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams(new FormData(form)).toString()
+        });
+
+        if (!response.ok) {
+            throw new Error(`Netlify form submission failed: ${response.status}`);
+        }
+    } catch (error) {
+        console.error('Appointment request could not be sent.', error);
+        confirmation.style.color = '#ffb4b4';
+        confirmation.textContent =
+            'Unable to send your appointment request. Please try again.';
+        submitButton.disabled = false;
+        return;
+    }
+
     // Save the appointment time
     bookedAppointments.push({
 
@@ -509,6 +544,7 @@ form.addEventListener('submit', event => {
         on ${date.value} at ${appointmentTime}.
         Demo only — no appointment has been booked.`;
 
+    submitButton.disabled = false;
 });
 
 

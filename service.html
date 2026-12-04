@@ -447,9 +447,21 @@
             <p>Total: $<span id="total-price">0.00</span></p>
           </div>
 
-          <form id="booking-form">
+          <form
+            id="booking-form"
+            name="appointments"
+            method="POST"
+            action="/"
+            data-netlify="true"
+          >
+            <input type="hidden" name="form-name" value="appointments">
+            <input type="hidden" id="appointment-time" name="time">
+            <input type="hidden" id="booking-services" name="services">
+            <input type="hidden" id="booking-duration" name="duration">
+            <input type="hidden" id="booking-price" name="total-price">
+
             <label for="date">Appointment date</label>
-            <input type="date" id="date" required>
+            <input type="date" id="date" name="date" required>
 
             <label for="time-hour">Preferred time</label>
             <div class="appointment-time">
@@ -462,12 +474,13 @@
             </div>
 
             <label for="name">Full name</label>
-            <input type="text" id="name" autocomplete="name" required>
+            <input type="text" id="name" name="name" autocomplete="name" required>
 
             <label for="email">Email address</label>
-            <input type="email" id="email" autocomplete="email" required>
+            <input type="email" id="email" name="email" autocomplete="email" required>
 
             <button type="submit">Confirm Appointment</button>
+            <p class="booking-disclaimer">Demo only — no appointment will be booked.</p>
 
             <p id="confirmation" role="status"></p>
           </form>

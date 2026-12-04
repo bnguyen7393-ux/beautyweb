@@ -243,6 +243,13 @@ details.services[open] .details-toggle::before {
   flex: 1;
 }
 
+.booking-disclaimer {
+  margin: 0;
+  color: #f2f3f7;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 #selected-services {
   padding: 0;
   list-style: none;
