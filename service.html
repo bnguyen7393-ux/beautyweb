@@ -451,8 +451,15 @@
             <label for="date">Appointment date</label>
             <input type="date" id="date" required>
 
-            <label for="time">Preferred time</label>
-            <input type="time" id="time" required>
+            <label for="time-hour">Preferred time</label>
+            <div class="appointment-time">
+              <select id="time-hour" aria-label="Appointment hour" required disabled>
+                <option value="">Select hour</option>
+              </select>
+              <select id="time-minute" aria-label="Appointment minutes" required disabled>
+                <option value="">Select minutes</option>
+              </select>
+            </div>
 
             <label for="name">Full name</label>
             <input type="text" id="name" autocomplete="name" required>
