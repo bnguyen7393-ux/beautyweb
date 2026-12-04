@@ -15,7 +15,7 @@
     <section id="top-half">
       <header>
         <nav class="site-nav" aria-label="Main">
-          <a href="home.html">Home</a>
+          <a href="index.html">Home</a>
           <a href="service.html">Services</a>
           <a href="gallery.html">Gallery</a>
           <a href="about.html">About</a>
@@ -24,9 +24,24 @@
       </header>
 
       <section class="contact">
-        <h1>Contact Us</h1>
+        <div class="contact-intro">
+          <h1>Send a Message</h1>
 
-        <form class="contact-form" action="submit_form.php" method="post">
+          <p>
+            We would love to hear from you! Please fill out the form and we
+            will get back to you as soon as possible.
+          </p>
+        </div>
+
+        <form
+          class="contact-form"
+          name="contact"
+          method="post"
+          netlify
+          enctype="multipart/form-data"
+        >
+          <input type="hidden" name="form-name" value="contact">
+
           <label for="name">Name:</label>
           <input type="text" id="name" name="name" required>
 
@@ -36,7 +51,17 @@
           <label for="message">Message:</label>
           <textarea id="message" name="message" rows="5" required></textarea>
 
+          <label for="attachments">Attach files:</label>
+          <input
+            type="file"
+            id="attachments"
+            name="attachments[]"
+            multiple
+          >
+
           <button type="submit">Submit</button>
+
+          <p class="form-status" aria-live="polite"></p>
         </form>
       </section>
     </section>
@@ -51,9 +76,10 @@
 
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3349.6383968410396!2d-117.1482993!3d32.9077276!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dbf93bf4b436af%3A0x918c6ce98b026d8a!2sWax%20%26%20facial%20center!5e0!3m2!1sen!2sus!4v1795480384286!5m2!1sen!2sus"
+          title="Map showing Wax and Facial Center location"
           width="600"
           height="450"
-          style="border:0;"
+          style="border: 0;"
           allowfullscreen
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin">
@@ -85,35 +111,44 @@
           </a>
         </p>
 
-        <p class="social-media">
-          <a
-            class="icons"
-            href="https://www.facebook.com/people/Wax-Facial-Center/61563238925093/"
-            target="_blank"
-            rel="noopener noreferrer">
-            <img src="images/facebook.svg" alt="Facebook" width="50" height="40">
-          </a>
+        <div class="social-media">
 
-          <a
-            class="icons"
-            href="https://www.instagram.com/waxfacialcenter/"
-            target="_blank"
-            rel="noopener noreferrer">
-            <img src="images/instagram.svg" alt="Instagram" width="50" height="40">
-          </a>
-        </p>
+          <div class="icons">
+            <a
+              href="https://www.facebook.com/people/Wax-Facial-Center/61563238925093/"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="images/facebook.svg"
+                alt="Facebook"
+                width="36"
+                height="36">
+            </a>
+
+            <a
+              href="https://www.instagram.com/waxfacialcenter/"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="images/instagram.svg"
+                alt="Instagram"
+                width="36"
+                height="36">
+            </a>
+          </div>
+        </div>
       </section>
 
       <section class="business-hours">
         <h2>Business Hours</h2>
 
         <p>
-          <strong>Sunday–Monday:</strong>
+          <strong>Sunday–Monday:</strong><br>
           8:00 AM–6:00 PM
         </p>
 
         <p>
-          <strong>Tuesday–Saturday:</strong>
+          <strong>Tuesday–Saturday:</strong><br>
           8:00 AM–7:00 PM
         </p>
       </section>
@@ -129,5 +164,6 @@
       Center and is not affiliated with or endorsed by the business.
     </p>
   </footer>
+
 </body>
 </html>
