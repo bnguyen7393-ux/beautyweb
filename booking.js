@@ -2,16 +2,40 @@
 // Get HTML elements
 const buttons = document.querySelectorAll('.add-service');
 const cart = new Map();
+
+const bookedAppointments = JSON.parse(
+    localStorage.getItem('bookedAppointments') || '[]'
+);
+
 const date = document.getElementById('date');
 const form = document.getElementById('booking-form');
 const confirmation = document.getElementById('confirmation');
+const timeSelect = document.getElementById('time');
+
+// Business hours
+const businessHours = {
+    0: { open: '08:00', close: '18:00' }, // Sunday
+    1: { open: '08:00', close: '18:00' }, // Monday
+    2: { open: '08:00', close: '19:00' }, // Tuesday
+    3: { open: '08:00', close: '19:00' }, // Wednesday
+    4: { open: '08:00', close: '19:00' }, // Thursday
+    5: { open: '08:00', close: '19:00' }, // Friday
+    6: { open: '08:00', close: '19:00' }  // Saturday
+};
+
+// Appointment intervals in minutes
+const timeInterval = 15;
 
 // Prevent customers from selecting past dates
 const today = new Date();
 
 date.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
-// Update the appointment summary
+
+// ========================================
+// UPDATE APPOINTMENT SUMMARY
+// ========================================
+
 function updateCart() {
 
     const list = document.getElementById('selected-services');
@@ -61,9 +85,16 @@ function updateCart() {
         duration;
 
     confirmation.textContent = '';
+
+    // Refresh appointment time options
+    updateAvailableTimes();
 }
 
-// Add or remove a service
+
+// ========================================
+// ADD OR REMOVE SERVICES
+// ========================================
+
 function toggleService(button) {
 
     if (cart.has(button)) {
@@ -122,21 +153,97 @@ form.addEventListener('input', () => {
     confirmation.textContent = '';
 });
 
-// Handle appointment submission
-form.addEventListener('submit', event => {
 
-    event.preventDefault();
+// ========================================
+// TIME CONVERSION FUNCTIONS
+// ========================================
 
-    // Require at least one service
+// Convert appointment time into minutes
+function timeToMinutes(time) {
+
+    const [hours, minutes] = time.split(':').map(Number);
+
+    return hours * 60 + minutes;
+}
+
+// Convert minutes into 24-hour time
+function minutesToTime(minutes) {
+
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+
+    return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+}
+
+// Display time in AM/PM format
+function formatTime(minutes) {
+
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+
+    const period = hours >= 12 ? 'PM' : 'AM';
+
+    return `${hours % 12 || 12}:${String(mins).padStart(2, '0')} ${period}`;
+}
+
+
+// ========================================
+// PREVENT DOUBLE BOOKINGS
+// ========================================
+
+function isTimeBooked(selectedDate, selectedTime, duration) {
+
+    const start = timeToMinutes(selectedTime);
+    const end = start + duration;
+
+    return bookedAppointments.some(appointment => {
+
+        if (appointment.date !== selectedDate) {
+            return false;
+        }
+
+        const bookedStart = timeToMinutes(appointment.time);
+
+        const bookedEnd =
+            bookedStart + appointment.duration;
+
+        return start < bookedEnd && end > bookedStart;
+
+    });
+}
+
+
+// ========================================
+// GENERATE AVAILABLE APPOINTMENT TIMES
+// ========================================
+
+function updateAvailableTimes() {
+
+    const previousTime = timeSelect.value;
+
+    timeSelect.innerHTML =
+        '<option value="">Select an appointment time</option>';
+
+    timeSelect.disabled = true;
+
+    // Require a selected service
     if (!cart.size) {
 
-        confirmation.textContent =
-            'Please add at least one service.';
+        timeSelect.options[0].textContent =
+            'Please select a service first';
 
         return;
     }
 
-    // Check the selected day of the week
+    // Require an appointment date
+    if (!date.value) {
+
+        timeSelect.options[0].textContent =
+            'Please select a date first';
+
+        return;
+    }
+
     const weekday = new Date(
         date.value + 'T12:00:00'
     ).getDay();
@@ -147,27 +254,228 @@ form.addEventListener('submit', event => {
         && weekday > 3
     ) {
 
-        confirmation.textContent =
-            'Facials are available Sunday through Wednesday. Please choose another date.';
+        timeSelect.options[0].textContent =
+            'Facials unavailable on this day';
 
         return;
     }
 
+    // Get business hours for the selected day
+    const hours = businessHours[weekday];
+
+    const opening = timeToMinutes(hours.open);
+    const closing = timeToMinutes(hours.close);
+
+    // Calculate total appointment duration
+    const duration = [...cart.values()].reduce(
+        (total, service) => total + service.duration, 0
+    );
+
+    let availableCount = 0;
+
+    // Generate appointment options every 15 minutes
+    for (
+        let minutes = opening;
+        minutes + duration <= closing;
+        minutes += timeInterval
+    ) {
+
+        const time = minutesToTime(minutes);
+
+        const option = document.createElement('option');
+
+        option.value = time;
+        option.textContent = formatTime(minutes);
+
+        const appointmentDate = new Date(
+            date.value + 'T' + time
+        );
+
+        // Disable past appointment times
+        if (appointmentDate <= new Date()) {
+
+            option.disabled = true;
+
+            option.textContent += ' — Unavailable';
+
+        // Disable previously booked appointment times
+        } else if (
+            isTimeBooked(date.value, time, duration)
+        ) {
+
+            option.disabled = true;
+
+            option.textContent += ' — Booked';
+
+        } else {
+
+            availableCount++;
+
+        }
+
+        timeSelect.appendChild(option);
+    }
+
+    // Check if there are available appointments
+    if (availableCount === 0) {
+
+        timeSelect.options[0].textContent =
+            'No available appointment times';
+
+        return;
+    }
+
+    timeSelect.disabled = false;
+
+    // Keep previous selection if still available
+    const previousOption = [...timeSelect.options].find(
+        option => option.value === previousTime
+        && !option.disabled
+    );
+
+    if (previousOption) {
+
+        timeSelect.value = previousTime;
+
+    }
+}
+
+// Refresh times when the customer changes the date
+date.addEventListener('change', updateAvailableTimes);
+
+
+// ========================================
+// HANDLE APPOINTMENT SUBMISSION
+// ========================================
+
+form.addEventListener('submit', event => {
+
+    event.preventDefault();
+
+    confirmation.style.color = '#ffb4b4';
+
+    // Require at least one service
+    if (!cart.size) {
+
+        confirmation.textContent =
+            'Please add at least one service.';
+
+        return;
+    }
+
+    const selectedDate = date.value;
+    const selectedTime = timeSelect.value;
     const name = document.getElementById('name').value;
 
-    const time = document.getElementById('time').value;
+    // Require a date and time
+    if (!selectedDate || !selectedTime) {
 
+        confirmation.textContent =
+            'Please select a date and time.';
+
+        return;
+    }
+
+    // Prevent appointments in the past
+    const appointmentDate = new Date(
+        selectedDate + 'T' + selectedTime
+    );
+
+    if (appointmentDate <= new Date()) {
+
+        confirmation.textContent =
+            'Please select a future date and time.';
+
+        return;
+    }
+
+    // Check the selected day of the week
+    const weekday = new Date(
+        selectedDate + 'T12:00:00'
+    ).getDay();
+
+    // Facials are only available Sunday-Wednesday
+    if (
+        [...cart.values()].some(s => s.facial)
+        && weekday > 3
+    ) {
+
+        confirmation.textContent =
+            'Facials are available Sunday through Wednesday.';
+
+        return;
+    }
+
+    // Calculate total appointment duration
+    const duration = [...cart.values()].reduce(
+        (total, service) => total + service.duration, 0
+    );
+
+    // Prevent appointments outside business hours
+    const hours = businessHours[weekday];
+
+    const start = timeToMinutes(selectedTime);
+
+    if (
+        !hours ||
+        start < timeToMinutes(hours.open) ||
+        start + duration > timeToMinutes(hours.close) ||
+        (start - timeToMinutes(hours.open)) % timeInterval !== 0
+    ) {
+
+        confirmation.textContent =
+            'Please select a time within our business hours.';
+
+        return;
+    }
+
+    // Prevent overlapping appointments
+    if (isTimeBooked(selectedDate, selectedTime, duration)) {
+
+        confirmation.textContent =
+            'This time is already booked. Please select another time.';
+
+        return;
+    }
+
+    // Get selected services
     const services = [...cart.values()]
         .map(s => s.name)
         .join(', ');
 
+    // Save the appointment time
+    bookedAppointments.push({
+
+        date: selectedDate,
+
+        time: selectedTime,
+
+        duration: duration
+
+    });
+
+    // Store appointments in the browser
+    localStorage.setItem(
+        'bookedAppointments',
+        JSON.stringify(bookedAppointments)
+    );
+
+    // Refresh available appointment times
+    updateAvailableTimes();
+
     // Display appointment confirmation
+    confirmation.style.color = '#b7e4c7';
+
     confirmation.textContent =
-        `Thank you, ${name}! Your selection: ${services}
-        on ${date.value} at ${time}.
-        Demo only — no appointment has been booked.`;
+        `Thank you, ${name}! Your demo appointment for
+        ${services} on ${selectedDate} at ${selectedTime}
+        has been successfully saved.`;
 
 });
 
-// Initialize appointment summary
+
+// ========================================
+// INITIALIZE APPOINTMENT SUMMARY
+// ========================================
+
 updateCart();
