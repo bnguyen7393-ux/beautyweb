@@ -222,13 +222,25 @@ details.services[open] .details-toggle::before {
   color: #f2f3f7;
 }
 
-.booking-calendar input {
+.booking-calendar input,
+.booking-calendar select {
   width: 100%;
   padding: 12px;
   border: 1px solid #d8ccc5;
   border-radius: 8px;
   background-color: #f2f3f7;
   font: inherit;
+}
+
+.appointment-time {
+  display: flex;
+  gap: 8px;
+}
+
+.appointment-time select {
+  width: auto;
+  min-width: 0;
+  flex: 1;
 }
 
 #selected-services {
@@ -308,10 +320,181 @@ details.services[open] .details-toggle::before {
 
   details.services strong {
     font-size: 1rem;
-  }
-
-  details.services small {
-    font-size: 0.85rem;
-  }
+    color: #777777;
+    line-height: 1.6;
+    padding: 10px 15px 20px;
+    margin: 0;
 }
 
+/* Tablet layout */
+@media screen and (max-width: 900px) {
+    nav {
+        gap: 18px;
+        padding: 0 4%;
+    }
+
+    nav a {
+        padding: 13px 15px;
+        font-size: 1rem;
+    }
+
+    section.services {
+        padding: 0 25px 40px;
+    }
+
+    h1 {
+        font-size: 4rem;
+    }
+}
+
+/* Mobile layout */
+@media screen and (max-width: 600px) {
+    header {
+        padding: 18px 0;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 0 15px;
+    }
+
+    nav a {
+        flex: 0 1 28%;
+        min-width: 85px;
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+
+    h1 {
+        font-size: 2.8rem;
+        margin: 15px 0 30px;
+    }
+
+    section.services {
+        margin: 20px auto;
+        padding: 0 15px 40px;
+    }
+
+    summary.category-title {
+        font-size: 1.2rem;
+        padding: 18px;
+    }
+
+    details.services {
+        margin: 0 15px;
+    }
+
+    details.services strong {
+        font-size: 1rem;
+    }
+
+    details.services small {
+        font-size: 0.85rem;
+    }
+}
+
+/* Append to service.css */
+section.services { 
+    width: 100%;
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 30px 60px; 
+}
+.services-layout { 
+    display: grid; 
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); 
+    gap: 40px; align-items: start; 
+}
+.service-list { 
+    min-width: 0; 
+}
+.details-toggle { 
+    display: inline !important; 
+    color: #6b4033; 
+    text-decoration: underline; 
+}
+.details-toggle::before { 
+    content: 'Details'; 
+}
+details.services[open] > summary .details-toggle::before { 
+    content: 'Show less'; 
+}
+.service-description { 
+    line-height: 1.6; 
+}
+.add-service, .booking-calendar button { 
+    border: 0; 
+    border-radius: 35px; 
+    padding: 12px 18px; 
+    background: #6b4033; 
+    color: white; 
+    font: inherit; 
+    cursor: pointer; 
+}
+.add-service { 
+    margin: 0 10px 18px; 
+}
+.add-service[aria-pressed='true'] { 
+    background: #e8e1dc; 
+    color: #6b4033; 
+}
+.booking-calendar { 
+    background: #401f18; 
+    color:#f2f3f7;
+    border-radius: 0px; 
+    padding: 25px; position: sticky; 
+    top: 25px; max-height: calc(100vh - 50px); 
+    overflow-y: auto; box-shadow: 0 3px 12px #00000012; 
+}
+.booking-calendar h2 { 
+    font-family: 'Bodoni Moda', Georgia, serif; 
+    color: #f2f3f7; margin-top: 0; 
+    font-weight: 400; 
+}
+.booking-calendar form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+}
+.booking-calendar input,.booking-calendar select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8ccc5;
+    border-radius: 8px;
+    background: #f2f3f7;
+    color: #401f18;
+    font: inherit;
+    box-sizing: border-box;
+}
+#selected-services { 
+    padding: 0; 
+    list-style: none;
+}
+#selected-services li { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: 10px; padding: 10px 0; border-bottom: 1px solid #e5e0dc; 
+}
+#selected-services button { 
+    background: transparent; 
+    color: #6b4033; 
+    padding: 5px; 
+    text-decoration: underline; 
+}
+#confirmation { 
+    color: #6b4033; 
+    overflow-wrap: anywhere; 
+}
+@media (max-width: 768px) { 
+    .services-layout { 
+        grid-template-columns: 1fr; 
+        gap: 25px; 
+    } 
+    .booking-calendar { 
+        position: static; 
+        max-height: none; 
+    } 
+}
+}

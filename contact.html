@@ -15,7 +15,7 @@
     <section id="top-half">
       <header>
         <nav class="site-nav" aria-label="Main">
-          <a href="home.html">Home</a>
+          <a href="index.html">Home</a>
           <a href="service.html">Services</a>
           <a href="gallery.html">Gallery</a>
           <a href="about.html">About</a>
@@ -25,7 +25,7 @@
 
       <section class="contact">
         <div class="contact-intro">
-          <h1>Questions, Comments, Concerns?</h1>
+          <h1>Send a Message</h1>
 
           <p>
             We would love to hear from you! Please fill out the form and we
@@ -35,10 +35,13 @@
 
         <form
           class="contact-form"
-          action="submit_form.php"
+          name="contact"
           method="post"
+          netlify
           enctype="multipart/form-data"
         >
+          <input type="hidden" name="form-name" value="contact">
+
           <label for="name">Name:</label>
           <input type="text" id="name" name="name" required>
 
@@ -109,7 +112,6 @@
         </p>
 
         <div class="social-media">
-          <strong>Social Media:</strong>
 
           <div class="icons">
             <a
@@ -163,6 +165,5 @@
     </p>
   </footer>
 
-  <script src="contact.js" defer></script>
 </body>
 </html>
