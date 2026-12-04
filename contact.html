@@ -35,10 +35,14 @@
 
         <form
           class="contact-form"
-          action="submit_form.php"
+          name="contact"
+          action="https://lucky-dodol-553c65.netlify.app/"
           method="post"
+          data-netlify="true"
           enctype="multipart/form-data"
         >
+          <input type="hidden" name="form-name" value="contact">
+
           <label for="name">Name:</label>
           <input type="text" id="name" name="name" required>
 
