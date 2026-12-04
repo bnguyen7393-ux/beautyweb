@@ -2,6 +2,9 @@
 // Get HTML elements
 const buttons = document.querySelectorAll('.add-service');
 const cart = new Map();
+const bookedAppointments = JSON.parse(
+    localStorage.getItem('bookedAppointments') || '[]'
+);
 const date = document.getElementById('date');
 const form = document.getElementById('booking-form');
 const confirmation = document.getElementById('confirmation');
@@ -122,6 +125,31 @@ form.addEventListener('input', () => {
     confirmation.textContent = '';
 });
 
+// Convert appointment time into minutes
+function timeToMinutes(time) {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+}
+
+// Check whether an appointment overlaps an existing booking
+function isTimeBooked(selectedDate, selectedTime, duration) {
+
+    const start = timeToMinutes(selectedTime);
+    const end = start + duration;
+
+    return bookedAppointments.some(appointment => {
+
+        if (appointment.date !== selectedDate) {
+            return false;
+        }
+
+        const bookedStart = timeToMinutes(appointment.time);
+        const bookedEnd = bookedStart + appointment.duration;
+
+        return start < bookedEnd && end > bookedStart;
+    });
+}
+
 // Handle appointment submission
 form.addEventListener('submit', event => {
 
@@ -129,16 +157,36 @@ form.addEventListener('submit', event => {
 
     // Require at least one service
     if (!cart.size) {
-
         confirmation.textContent =
             'Please add at least one service.';
+        return;
+    }
 
+    const selectedDate = date.value;
+    const selectedTime = document.getElementById('time').value;
+    const name = document.getElementById('name').value;
+
+    // Require a date and time
+    if (!selectedDate || !selectedTime) {
+        confirmation.textContent =
+            'Please select a date and time.';
+        return;
+    }
+
+    // Prevent appointments in the past
+    const appointmentDate = new Date(
+        selectedDate + 'T' + selectedTime
+    );
+
+    if (appointmentDate <= new Date()) {
+        confirmation.textContent =
+            'Please select a future date and time.';
         return;
     }
 
     // Check the selected day of the week
     const weekday = new Date(
-        date.value + 'T12:00:00'
+        selectedDate + 'T12:00:00'
     ).getDay();
 
     // Facials are only available Sunday-Wednesday
@@ -146,26 +194,52 @@ form.addEventListener('submit', event => {
         [...cart.values()].some(s => s.facial)
         && weekday > 3
     ) {
+        confirmation.textContent =
+            'Facials are available Sunday through Wednesday.';
+        return;
+    }
+
+    // Calculate total appointment duration
+    const duration = [...cart.values()].reduce(
+        (total, service) => total + service.duration, 0
+    );
+
+    // Prevent overlapping appointments
+    if (isTimeBooked(selectedDate, selectedTime, duration)) {
+
+        confirmation.style.color = '#ffb4b4';
 
         confirmation.textContent =
-            'Facials are available Sunday through Wednesday. Please choose another date.';
+            'This time is already booked. Please select another time.';
 
         return;
     }
 
-    const name = document.getElementById('name').value;
-
-    const time = document.getElementById('time').value;
-
+    // Get selected services
     const services = [...cart.values()]
         .map(s => s.name)
         .join(', ');
 
+    // Save the appointment time
+    bookedAppointments.push({
+        date: selectedDate,
+        time: selectedTime,
+        duration: duration
+    });
+
+    // Store appointments in the browser
+    localStorage.setItem(
+        'bookedAppointments',
+        JSON.stringify(bookedAppointments)
+    );
+
     // Display appointment confirmation
+    confirmation.style.color = '#b7e4c7';
+
     confirmation.textContent =
-        `Thank you, ${name}! Your selection: ${services}
-        on ${date.value} at ${time}.
-        Demo only — no appointment has been booked.`;
+        `Thank you, ${name}! Your demo appointment for
+        ${services} on ${selectedDate} at ${selectedTime}
+        has been successfully saved.`;
 
 });
 

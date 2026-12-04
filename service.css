@@ -282,7 +282,10 @@ details.services[open] > summary .details-toggle::before {
 
 /* Append to service.css */
 section.services { 
-    max-width: 1300px; 
+    width: 100%;
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 30px 60px; 
 }
 .services-layout { 
     display: grid; 
