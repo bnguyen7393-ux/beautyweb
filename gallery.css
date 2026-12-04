@@ -1,0 +1,155 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cardo:wght@400;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #292522;
+  background-color: #f4e9dc;
+  font-family: "Cardo", Georgia, serif;
+  overflow-x: hidden;
+}
+
+header {
+  width: 100%;
+  padding: 0;
+}
+
+main {
+  width: 100%;
+}
+
+/* Gallery section */
+.gallery {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 15px 20px 60px;
+  text-align: center;
+}
+
+/* Gallery heading */
+.gallery h1 {
+  margin: 10px 0 8px;
+  color: #ab7456;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Subtitle */
+.gallery-subtitle {
+  margin: 0 0 25px;
+  color: #401f18;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-style: italic;
+  letter-spacing: 0.16em;
+}
+
+/* Logo */
+.gallery-logo {
+  display: block;
+  width: min(240px, 70%);
+  height: auto;
+  margin: 0 auto 30px;
+}
+
+/* Image grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.gallery-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Services button */
+.services-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 13px 25px;
+  color: #ffffff;
+  background-color: #432019;
+  border: 2px solid #432019;
+  border-radius: 35px;
+  text-decoration: none;
+  font-family: "Cardo", Georgia, serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.services-button:hover,
+.services-button:focus-visible {
+  color: #432019;
+  background-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  .gallery {
+    padding: 15px 18px 50px;
+  }
+
+  .gallery-grid {
+    gap: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .gallery {
+    padding: 10px 16px 45px;
+  }
+
+  .gallery h1 {
+    font-size: 2.5rem;
+  }
+
+  .gallery-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  .gallery-logo {
+    width: min(200px, 75%);
+    margin-bottom: 25px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .services-button {
+    margin-top: 25px;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
