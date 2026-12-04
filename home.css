@@ -104,7 +104,7 @@ header > a:focus-visible {
   }
 
   header h1 {
-    top: 50%;
+    top: 58%;
     padding: 0 15px;
     font-size: clamp(2.8rem, 12vw, 4rem);
     line-height: 1.05;
