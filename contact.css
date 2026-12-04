@@ -301,7 +301,7 @@ body {
 @media (max-width: 700px) {
   #top-half {
     min-height: auto;
-    padding: 365px 6% 45px;
+    padding: 335px 6% 45px;
   }
 
   .contact {
@@ -368,7 +368,7 @@ body {
 /* Smaller phones */
 @media (max-width: 400px) {
   #top-half {
-    padding-top: 355px;
+    padding-top: 325px;
   }
 
   .contact-intro h1 {
