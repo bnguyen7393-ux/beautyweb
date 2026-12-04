@@ -12,7 +12,7 @@
 <body>
   <header>
     <nav class="site-nav" aria-label="Main">
-      <a href="home.html">Home</a>
+      <a href="index.html">Home</a>
       <a class="active" href="service.html">Services</a>
       <a href="gallery.html">Gallery</a>
       <a href="about.html">About</a>
@@ -473,12 +473,45 @@
           </form>
         </aside>
       </div>
-    </section>
-  </main>
 
-  <script src="booking.js"></script>
+      <form id="booking-form"
+        name="appointments"
+        method="POST"
+        data-netlify="true">
 
-  <footer class="site-footer">
+    <input type="hidden"
+        name="form-name"
+        value="appointments">
+
+        <label for="date">Appointment date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="time">Preferred time</label>
+
+        <select id="time" name="time" required>
+        <option value="">Select an appointment time</option>
+        </select>
+
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+
+        <!-- Hidden appointment information -->
+    <input type="hidden" id="booking-services" name="services">
+    <input type="hidden" id="booking-price" name="total-price">
+    <input type="hidden" id="booking-duration" name="duration">
+
+        <button type="submit">Review Appointment</button>
+        <p id="confirmation" role="status"></p>
+      </form>
+    </aside>
+    </div>
+    </section> 
+
+<script src="booking.js"></script>
+<footer class="site-footer">
     <p>&copy; 2026 Wax &amp; Facial Center</p>
 
     <p class="disclaimer">
