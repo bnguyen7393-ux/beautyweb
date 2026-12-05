@@ -12,7 +12,7 @@ const hourSelect = document.getElementById('time-hour');
 const minuteSelect = document.getElementById('time-minute');
 const form = document.getElementById('booking-form');
 const confirmation = document.getElementById('confirmation');
-const timeSelect = document.getElementById('time');
+const availableSlots = new Map();
 
 // Business hours
 const businessHours = {
@@ -32,62 +32,6 @@ const timeInterval = 15;
 const today = new Date();
 
 date.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-
-// Show only business hours for the selected weekday
-function updateTimeHours() {
-
-    hourSelect.replaceChildren(new Option('Select hour', ''));
-    minuteSelect.replaceChildren(new Option('Select minutes', ''));
-    minuteSelect.disabled = true;
-
-    if (!date.value) {
-        hourSelect.disabled = true;
-        return;
-    }
-
-    const weekday = new Date(date.value + 'T12:00:00').getDay();
-    const closingHour = weekday <= 1 ? 18 : 19;
-
-    hourSelect.disabled = false;
-
-    for (let hour = 8; hour <= closingHour; hour++) {
-        const displayHour = hour % 12 || 12;
-        const period = hour < 12 ? 'AM' : 'PM';
-
-        hourSelect.append(
-            new Option(`${displayHour} ${period}`, String(hour))
-        );
-    }
-}
-
-// Offer quarter-hour choices, stopping exactly at closing time
-function updateTimeMinutes() {
-
-    minuteSelect.replaceChildren(new Option('Select minutes', ''));
-
-    if (!hourSelect.value) {
-        minuteSelect.disabled = true;
-        return;
-    }
-
-    const weekday = new Date(date.value + 'T12:00:00').getDay();
-    const closingHour = weekday <= 1 ? 18 : 19;
-    const lastMinute = Number(hourSelect.value) === closingHour ? 0 : 45;
-
-    for (let minute = 0; minute <= lastMinute; minute += 15) {
-        const displayMinute = String(minute).padStart(2, '0');
-
-        minuteSelect.append(
-            new Option(displayMinute, displayMinute)
-        );
-    }
-
-    minuteSelect.disabled = false;
-}
-
-date.addEventListener('change', updateTimeHours);
-hourSelect.addEventListener('change', updateTimeMinutes);
-updateTimeHours();
 
 // Update the appointment summary
 function updateCart() {
@@ -273,17 +217,19 @@ function isTimeBooked(selectedDate, selectedTime, duration) {
 
 function updateAvailableTimes() {
 
-    const previousTime = timeSelect.value;
+    const previousHour = hourSelect.value;
+    const previousMinute = minuteSelect.value;
 
-    timeSelect.innerHTML =
-        '<option value="">Select an appointment time</option>';
-
-    timeSelect.disabled = true;
+    hourSelect.replaceChildren(new Option('Select hour', ''));
+    minuteSelect.replaceChildren(new Option('Select minutes', ''));
+    hourSelect.disabled = true;
+    minuteSelect.disabled = true;
+    availableSlots.clear();
 
     // Require a selected service
     if (!cart.size) {
 
-        timeSelect.options[0].textContent =
+        hourSelect.options[0].textContent =
             'Please select a service first';
 
         return;
@@ -292,7 +238,7 @@ function updateAvailableTimes() {
     // Require an appointment date
     if (!date.value) {
 
-        timeSelect.options[0].textContent =
+        hourSelect.options[0].textContent =
             'Please select a date first';
 
         return;
@@ -308,7 +254,7 @@ function updateAvailableTimes() {
         && weekday > 3
     ) {
 
-        timeSelect.options[0].textContent =
+        hourSelect.options[0].textContent =
             'Facials unavailable on this day';
 
         return;
@@ -364,45 +310,77 @@ function updateAvailableTimes() {
         } else {
 
             availableCount++;
+            const hour = Math.floor(minutes / 60);
+            const minute = String(minutes % 60).padStart(2, '0');
+
+            if (!availableSlots.has(hour)) {
+                availableSlots.set(hour, []);
+            }
+
+            availableSlots.get(hour).push(minute);
 
         }
 
-        timeSelect.appendChild(option);
     }
 
     // Check if there are available appointments
     if (availableCount === 0) {
 
-        timeSelect.options[0].textContent =
+        hourSelect.options[0].textContent =
             'No available appointment times';
 
         return;
     }
 
-    timeSelect.disabled = false;
+    for (const hour of availableSlots.keys()) {
+        const displayHour = hour % 12 || 12;
+        const period = hour < 12 ? 'AM' : 'PM';
 
-    // Keep previous selection if still available
-    const previousOption = [...timeSelect.options].find(
-        option => option.value === previousTime
-        && !option.disabled
-    );
+        hourSelect.append(
+            new Option(`${displayHour} ${period}`, String(hour))
+        );
+    }
 
-    if (previousOption) {
+    hourSelect.disabled = false;
 
-        timeSelect.value = previousTime;
+    if (availableSlots.has(Number(previousHour))) {
+        hourSelect.value = previousHour;
+        updateAvailableMinutes(previousMinute);
+    }
+}
 
+function updateAvailableMinutes(previousMinute = '') {
+
+    const minutes = availableSlots.get(Number(hourSelect.value));
+
+    minuteSelect.replaceChildren(new Option('Select minutes', ''));
+
+    if (!minutes) {
+        minuteSelect.disabled = true;
+        return;
+    }
+
+    for (const minute of minutes) {
+        minuteSelect.append(new Option(minute, minute));
+    }
+
+    minuteSelect.disabled = false;
+
+    if (minutes.includes(previousMinute)) {
+        minuteSelect.value = previousMinute;
     }
 }
 
 // Refresh times when the customer changes the date
 date.addEventListener('change', updateAvailableTimes);
+hourSelect.addEventListener('change', () => updateAvailableMinutes());
 
 
 // ========================================
 // HANDLE APPOINTMENT SUBMISSION
 // ========================================
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
 
     event.preventDefault();
 
@@ -418,7 +396,9 @@ form.addEventListener('submit', event => {
     }
 
     const selectedDate = date.value;
-    const selectedTime = timeSelect.value;
+    const selectedTime = hourSelect.value && minuteSelect.value
+        ? `${String(hourSelect.value).padStart(2, '0')}:${minuteSelect.value}`
+        : '';
     const name = document.getElementById('name').value;
 
     // Require a date and time
@@ -501,6 +481,41 @@ form.addEventListener('submit', event => {
         .map(s => s.name)
         .join(', ');
 
+    const totalPrice = [...cart.values()].reduce(
+        (total, service) => total + service.price, 0
+    );
+
+    document.getElementById('appointment-time').value = selectedTime;
+    document.getElementById('booking-services').value = services;
+    document.getElementById('booking-duration').value = String(duration);
+    document.getElementById('booking-price').value = totalPrice.toFixed(2);
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    confirmation.style.color = '#f2f3f7';
+    confirmation.textContent = 'Sending appointment request...';
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams(new FormData(form)).toString()
+        });
+
+        if (!response.ok) {
+            throw new Error(`Netlify form submission failed: ${response.status}`);
+        }
+    } catch (error) {
+        console.error('Appointment request could not be sent.', error);
+        confirmation.style.color = '#ffb4b4';
+        confirmation.textContent =
+            'Unable to send your appointment request. Please try again.';
+        submitButton.disabled = false;
+        return;
+    }
+
     // Save the appointment time
     bookedAppointments.push({
 
@@ -529,6 +544,7 @@ form.addEventListener('submit', event => {
         on ${date.value} at ${appointmentTime}.
         Demo only — no appointment has been booked.`;
 
+    submitButton.disabled = false;
 });
 
 
